@@ -5,106 +5,186 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Susține Agnus Dei Ensemble · Concert de Crăciun</title>
 <meta name="description" content="Donați pentru Agnus Dei Ensemble. Concert de Crăciun „Venite, Adoremus Dominum”, 18 decembrie 2026, Oradea.">
-<meta name="theme-color" content="#0a0e18">
+<meta name="theme-color" content="#070a13">
 <meta property="og:title" content="Susține Agnus Dei Ensemble">
 <meta property="og:description" content="Concert de Crăciun „Venite, Adoremus Dominum” · 18 decembrie 2026 · Oradea">
 <meta property="og:image" content="assets/fundal.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap&subset=latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap&subset=latin-ext" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
+  <div class="star" aria-hidden="true"><i></i><b></b><b></b></div>
   <div class="hero-inner">
-    <p class="eyebrow">Agnus Dei Ensemble</p>
-    <div class="rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-    <h1>Venite,<br>Adoremus Dominum</h1>
-    <p class="sub">Concert de Crăciun</p>
-    <div class="rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+    <p class="eyebrow reveal">Agnus Dei Ensemble</p>
+    <div class="rule reveal" style="--d:.1s" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+    <h1 class="reveal" style="--d:.2s">Venite,<br>Adoremus Dominum</h1>
+    <p class="sub reveal" style="--d:.3s">Concert de Crăciun</p>
+    <div class="rule reveal" style="--d:.35s" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+    <div class="chips reveal" style="--d:.45s">
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>18 dec.</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>18:00</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Oradea</span>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="card intro">
-    <p>Concertul nostru de Crăciun are <strong>intrarea liberă</strong>. Dacă muzica v-a bucurat sufletul, ne puteți ajuta cu o donație, cât de mică. Fiecare donație ne ajută să ne continuăm activitatea și să ducem colindele mai departe.</p>
+  <section class="card glow intro reveal" style="--d:.5s">
+    <h2>Susține-ne cu o donație</h2>
+    <p>Concertul are <strong>intrarea liberă</strong>. Dacă muzica v-a bucurat sufletul, ne puteți susține cu o donație, cât de mică, ca să ducem colindele mai departe.</p>
+
+    <div class="amount">
+      <label class="label" for="suma">Suma donației</label>
+      <div class="amount-input">
+        <input id="suma" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Oricât dorești" maxlength="6">
+        <span class="currency">lei</span>
+      </div>
+      <div class="presets" role="group" aria-label="Sume sugerate">
+        <button type="button" class="preset" data-v="10">10 lei</button>
+        <button type="button" class="preset" data-v="20">20 lei</button>
+        <button type="button" class="preset" data-v="50">50 lei</button>
+        <button type="button" class="preset" data-v="100">100 lei</button>
+      </div>
+    </div>
 
     <a id="donate-btn" class="btn" href="#" rel="noopener">
-      Donează acum
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.1c2.1-.2 3.9.9 6 3.1 2.1-2.2 3.9-3.3 6-3.1 3.7.4 5.6 4.3 4 7.6C19.5 16.4 12 21 12 21z"/></svg>
+      <span id="donate-label">Donează</span>
     </a>
-    <p class="pay-methods">Apple&nbsp;Pay · Google&nbsp;Pay · Card bancar</p>
+    <p id="amount-hint" class="hint" hidden>Suma o vei introduce pe pagina de plată.</p>
+
+    <div class="pay-row" aria-label="Apple Pay și Google Pay">
+      <span class="pay pay-apple" title="Apple Pay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Pay
+      </span>
+      <span class="pay pay-google" title="Google Pay">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Pay
+      </span>
+    </div>
+
     <p id="donate-soon" class="soon" hidden>Plata online va fi activă în curând.</p>
-    <p class="secure">Plată securizată prin Stripe. Datele cardului nu ajung la noi.</p>
+    <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Plată securizată prin Stripe</p>
   </section>
 
-  <section class="card bank" id="bank" hidden>
+  <section class="card bank reveal" id="bank" hidden>
     <h2>Transfer bancar</h2>
-    <dl>
-      <div><dt>Beneficiar</dt><dd id="beneficiar"></dd></div>
-      <div id="cif-row"><dt>CIF</dt><dd id="cif"></dd></div>
-      <div id="banca-row"><dt>Banca</dt><dd id="banca"></dd></div>
-      <div><dt>Detalii plată</dt><dd>Donație concert de Crăciun</dd></div>
-      <div class="iban-row"><dt>IBAN lei (RON)</dt><dd><code id="iban"></code><button class="copy" type="button" data-key="iban">Copiază</button></dd></div>
-      <div class="iban-row" id="eur-row"><dt>IBAN euro (EUR)</dt><dd><code id="iban-eur"></code><button class="copy" type="button" data-key="ibanEur">Copiază</button></dd></div>
-    </dl>
+    <div class="bank-meta">
+      <div class="meta full"><span class="label">Beneficiar</span><span class="value" id="beneficiar"></span></div>
+      <div class="meta" id="banca-row"><span class="label">Banca</span><span class="value" id="banca"></span></div>
+      <div class="meta" id="bic-row"><span class="label">BIC / SWIFT</span><span class="value" id="bic"></span></div>
+      <div class="meta full" id="cif-row"><span class="label">CIF</span><span class="value" id="cif"></span></div>
+      <div class="meta full"><span class="label">Detalii plată</span><span class="value">Donație concert de Crăciun</span></div>
+    </div>
+    <div class="iban-tile">
+      <div><span class="label">IBAN lei (RON)</span><code id="iban"></code></div>
+      <button class="copy" type="button" data-key="iban"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiază</span></button>
+    </div>
+    <div class="iban-tile" id="eur-row">
+      <div><span class="label">IBAN euro (EUR)</span><code id="iban-eur"></code></div>
+      <button class="copy" type="button" data-key="ibanEur"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiază</span></button>
+    </div>
   </section>
 
-  <section class="card details">
+  <section class="card details reveal">
     <h2>Concertul</h2>
     <p class="lead">Colinde din diferite țări și tradiții creștine</p>
-    <ul>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Vineri, 18 decembrie 2026</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ora 18:00</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Mănăstirea Adormirea Maicii Domnului<br>str. Corneliu Coposu 2B (Parcul Olosig), Oradea</span></li>
-    </ul>
+    <div class="tiles">
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Vineri<small>18 decembrie 2026</small></span></div>
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Ora 18:00<small>Intrarea liberă</small></span></div>
+      <div class="tile wide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Mănăstirea Adormirea Maicii Domnului<small>str. Corneliu Coposu 2B (Parcul Olosig), Oradea</small></span></div>
+    </div>
   </section>
 
-  <blockquote class="verse">
+  <blockquote class="verse reveal">
     <p>„Slavă lui Dumnezeu în locurile preaînalte<br>și pace pe pământ între oamenii plăcuți Lui.”</p>
     <cite>Luca 2:14</cite>
   </blockquote>
 </main>
 
-<footer>
+<footer class="reveal">
   <div class="rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
   <p>Vă mulțumim și vă dorim un Crăciun binecuvântat!</p>
   <p class="small">Agnus Dei Ensemble · Oradea</p>
 </footer>
 
 <script src="config.js"></script>
+<script src="anim.js"></script>
 <script>
 (function () {
   var c = window.DONATIE || {};
+  var links = c.stripe || {};
+  var anyLink = Object.keys(links).some(function (k) { return links[k]; });
+
+  /* ---- Amount + donate button ---- */
+  var input = document.getElementById('suma');
+  var presets = [].slice.call(document.querySelectorAll('.preset'));
   var btn = document.getElementById('donate-btn');
-  if (c.stripeLink) {
-    btn.href = c.stripeLink;
-  } else {
+  var label = document.getElementById('donate-label');
+  var hint = document.getElementById('amount-hint');
+
+  function amount() { return parseInt(input.value.replace(/\D/g, ''), 10) || 0; }
+  function urlFor(a) { return links[String(a)] || links.oricat || ''; }
+
+  function update() {
+    var a = amount();
+    presets.forEach(function (p) { p.classList.toggle('active', +p.dataset.v === a); });
+    label.textContent = a ? 'Donează ' + a + ' lei' : 'Donează';
+    if (!anyLink) return;
+    btn.href = urlFor(a) || '#';
+    hint.hidden = !(links.oricat && !links[String(a)]);
+  }
+
+  input.addEventListener('input', function () {
+    var clean = input.value.replace(/\D/g, '').replace(/^0+/, '');
+    if (clean !== input.value) input.value = clean;
+    update();
+  });
+  presets.forEach(function (p) {
+    p.addEventListener('click', function () {
+      input.value = p.dataset.v;
+      update();
+      p.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
+    });
+  });
+
+  if (!anyLink) {
     btn.classList.add('disabled');
     btn.removeAttribute('href');
     btn.setAttribute('aria-disabled', 'true');
     document.getElementById('donate-soon').hidden = false;
   }
+  update();
 
+  /* ---- Bank transfer ---- */
   if (c.iban) {
+    var fmt = function (s) { return s.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim(); };
+    var set = function (id, val, row) {
+      if (val) document.getElementById(id).textContent = val;
+      else document.getElementById(row).remove();
+    };
     document.getElementById('bank').hidden = false;
     document.getElementById('beneficiar').textContent = c.beneficiar || 'Asociația Agnus Dei Ensemble';
-    var fmt = function (s) { return s.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim(); };
     document.getElementById('iban').textContent = fmt(c.iban);
     if (c.ibanEur) document.getElementById('iban-eur').textContent = fmt(c.ibanEur);
     else document.getElementById('eur-row').remove();
-    if (c.cif) document.getElementById('cif').textContent = c.cif;
-    else document.getElementById('cif-row').remove();
-    if (c.banca) document.getElementById('banca').textContent = c.banca;
-    else document.getElementById('banca-row').remove();
+    set('cif', c.cif, 'cif-row');
+    set('banca', c.banca, 'banca-row');
+    set('bic', c.bic, 'bic-row');
 
     document.querySelectorAll('.copy').forEach(function (b) {
+      var txt = b.querySelector('span');
       b.addEventListener('click', function () {
         var raw = (c[b.dataset.key] || '').replace(/\s+/g, '');
         var done = function () {
-          b.textContent = 'Copiat ✓';
-          setTimeout(function () { b.textContent = 'Copiază'; }, 2200);
+          txt.textContent = 'Copiat ✓';
+          b.classList.add('done');
+          setTimeout(function () { txt.textContent = 'Copiază'; b.classList.remove('done'); }, 2200);
         };
         var fallback = function () {
           var t = document.createElement('textarea');

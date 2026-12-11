@@ -1,15 +1,24 @@
 // ============================================================
-//  SETĂRI PAGINĂ DE DONAȚIE — completați aici, apoi republicați
+//  SETĂRI PAGINĂ DE DONAȚIE — completați aici, apoi urcați pe GitHub
 // ============================================================
 window.DONATIE = {
-  // Linkul de plată Stripe (Payment Link), ex: "https://buy.stripe.com/abc123..."
-  // Cât timp e gol, butonul „Donează acum” apare dezactivat.
-  stripeLink: "",
+  // Linkuri Stripe (Payment Links), ex: "https://buy.stripe.com/abc123..."
+  //  - "10", "20", "50", "100": câte un link cu preț fix pentru fiecare sumă
+  //  - "oricat": un link cu „Customers choose what to pay”, folosit pentru alte sume
+  // Cât timp sunt toate goale, butonul „Donează” apare dezactivat.
+  stripe: {
+    "10": "",
+    "20": "",
+    "50": "",
+    "100": "",
+    "oricat": ""
+  },
 
   // Date pentru transfer bancar. Dacă IBAN-ul e gol, secțiunea nu apare.
   beneficiar: "Asociația Agnus Dei Ensemble",
   iban: "RO47BTRLRONCRT0DG6670701",     // cont în lei
   ibanEur: "RO91BTRLEURCRT0DG6670701",  // cont în euro
-  cif: "",
-  banca: "Banca Transilvania"
+  banca: "Banca Transilvania",
+  bic: "BTRLRO22",
+  cif: ""
 };
