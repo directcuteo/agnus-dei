@@ -5,7 +5,7 @@
 <title>Card QR donație · Agnus Dei Ensemble (A5)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap&subset=latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap&subset=latin-ext" rel="stylesheet">
 <style>
   @page { size: A5 portrait; margin: 0; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -16,7 +16,7 @@
     position: relative;
     overflow: hidden;
     color: #f3ead8;
-    font-family: "Lora", Georgia, serif;
+    font-family: "Montserrat", Arial, sans-serif;
     text-align: center;
     padding: 14mm 14mm 12mm;
     background:
@@ -31,12 +31,12 @@
   }
   .frame { position: absolute; inset: 6mm; border: 0.3mm solid rgba(217,180,106,.55); pointer-events: none; }
   .frame::after { content: ""; position: absolute; inset: 1.2mm; border: 0.15mm solid rgba(217,180,106,.3); }
-  .eyebrow { font-family: "Cinzel", serif; font-weight: 500; font-size: 11pt; letter-spacing: .34em; text-transform: uppercase; margin: 2mm 0 3mm; }
+  .eyebrow { font-family: "Montserrat", sans-serif; font-weight: 500; font-size: 11pt; letter-spacing: .34em; text-transform: uppercase; margin: 2mm 0 3mm; }
   .rule { display: flex; align-items: center; justify-content: center; gap: 3mm; color: #d9b46a; font-size: 9pt; }
   .rule span { height: 0.25mm; width: 26mm; background: linear-gradient(to right, transparent, #d9b46a); }
   .rule span:last-child { background: linear-gradient(to left, transparent, #d9b46a); }
-  h1 { font-family: "Cinzel", serif; font-weight: 700; font-size: 30pt; line-height: 1; color: #d9b46a; text-transform: uppercase; margin: 4mm 0 2mm; }
-  .tag { font-family: "Cinzel", serif; font-size: 9pt; letter-spacing: .28em; text-transform: uppercase; margin: 0 0 4mm; }
+  h1 { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 27pt; line-height: 1.05; letter-spacing: .04em; color: #d9b46a; text-transform: uppercase; margin: 4mm 0 2mm; }
+  .tag { font-family: "Montserrat", sans-serif; font-size: 9pt; letter-spacing: .28em; text-transform: uppercase; margin: 0 0 4mm; }
   .qr {
     width: 72mm; height: 72mm;
     margin: 5mm auto 4mm;
@@ -46,8 +46,8 @@
     box-shadow: 0 0 0 0.6mm #d9b46a, 0 0 0 1.6mm #0a0e18, 0 0 0 1.9mm rgba(217,180,106,.6);
   }
   .qr svg { width: 100%; height: 100%; display: block; }
-  .scan { font-family: "Cinzel", serif; font-weight: 600; font-size: 14pt; letter-spacing: .04em; color: #e8cf98; margin: 2mm 0 1mm; }
-  .how { font-size: 10pt; margin: 0 0 1mm; }
+  .scan { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 12.5pt; letter-spacing: .08em; text-transform: uppercase; color: #e8cf98; margin: 2mm 0 1mm; }
+  .how { font-size: 9.5pt; margin: 0 0 1mm; }
   .methods { display: flex; justify-content: center; gap: 4mm; margin: 3mm 0 3mm; }
   .pay {
     display: flex; align-items: center; justify-content: center; gap: 1.2mm;
@@ -61,8 +61,8 @@
   .pay-apple .apple { width: 4.6mm; height: 4.6mm; margin-top: -0.6mm; }
   .pay-google { background: #fff; color: #5f6368; border: 0.35mm solid #d9b46a; }
   .pay-google .g { width: 4.4mm; height: 4.4mm; }
-  .url { font-size: 9.5pt; color: #b9ad96; letter-spacing: .03em; }
-  .verse { margin-top: auto; font-style: italic; font-size: 10pt; line-height: 1.35; }
+  .url { font-size: 9pt; color: #b9ad96; letter-spacing: .03em; }
+  .verse { margin-top: auto; font-style: italic; font-size: 9pt; line-height: 1.35; }
   .verse cite { display: block; font-style: normal; font-size: 8.5pt; color: #b9ad96; margin-top: 1mm; }
   @media print {
     html, body { background: none; }
