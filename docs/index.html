@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Susține Agnus Dei Ensemble · Concert de Crăciun</title>
+<meta name="description" content="Donați pentru Agnus Dei Ensemble. Concert de Crăciun „Venite, Adoremus Dominum”, 18 decembrie 2026, Oradea.">
+<meta name="theme-color" content="#0a0e18">
+<meta property="og:title" content="Susține Agnus Dei Ensemble">
+<meta property="og:description" content="Concert de Crăciun „Venite, Adoremus Dominum” · 18 decembrie 2026 · Oradea">
+<meta property="og:image" content="assets/fundal.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Agnus Dei Ensemble</p>
+    <div class="rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+    <h1>Venite,<br>Adoremus Dominum</h1>
+    <p class="sub">Concert de Crăciun</p>
+    <div class="rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+  </div>
+</header>
+
+<main>
+  <section class="card intro">
+    <p>Concertul nostru de Crăciun are <strong>intrarea liberă</strong>. Dacă muzica v-a bucurat sufletul, ne puteți ajuta cu o donație, cât de mică. Fiecare donație ne ajută să ne continuăm activitatea și să ducem colindele mai departe.</p>
+
+    <a id="donate-btn" class="btn" href="#" rel="noopener">
+      Donează acum
+    </a>
+    <p class="pay-methods">Apple&nbsp;Pay · Google&nbsp;Pay · Card bancar</p>
+    <p id="donate-soon" class="soon" hidden>Plata online va fi activă în curând.</p>
+    <p class="secure">Plată securizată prin Stripe. Datele cardului nu ajung la noi.</p>
+  </section>
+
+  <section class="card bank" id="bank" hidden>
+    <h2>Transfer bancar</h2>
+    <dl>
+      <div><dt>Beneficiar</dt><dd id="beneficiar"></dd></div>
+      <div id="cif-row"><dt>CIF</dt><dd id="cif"></dd></div>
+      <div id="banca-row"><dt>Banca</dt><dd id="banca"></dd></div>
+      <div><dt>Detalii plată</dt><dd>Donație concert de Crăciun</dd></div>
+      <div class="iban-row"><dt>IBAN lei (RON)</dt><dd><code id="iban"></code><button class="copy" type="button" data-key="iban">Copiază</button></dd></div>
+      <div class="iban-row" id="eur-row"><dt>IBAN euro (EUR)</dt><dd><code id="iban-eur"></code><button class="copy" type="button" data-key="ibanEur">Copiază</button></dd></div>
+    </dl>
+  </section>
+
+  <section class="card details">
+    <h2>Concertul</h2>
+    <p class="lead">Colinde din diferite țări și tradiții creștine</p>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Vineri, 18 decembrie 2026</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ora 18:00</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Mănăstirea Adormirea Maicii Domnului<br>str. Corneliu Coposu 2B (Parcul Olosig), Oradea</span></li>
+    </ul>
+  </section>
+
+  <blockquote class="verse">
+    <p>„Slavă lui Dumnezeu în locurile preaînalte<br>și pace pe pământ între oamenii plăcuți Lui.”</p>
+    <cite>Luca 2:14</cite>
+  </blockquote>
+</main>
+
+<footer>
+  <div class="rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+  <p>Vă mulțumim și vă dorim un Crăciun binecuvântat!</p>
+  <p class="small">Agnus Dei Ensemble · Oradea</p>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var c = window.DONATIE || {};
+  var btn = document.getElementById('donate-btn');
+  if (c.stripeLink) {
+    btn.href = c.stripeLink;
+  } else {
+    btn.classList.add('disabled');
+    btn.removeAttribute('href');
+    btn.setAttribute('aria-disabled', 'true');
+    document.getElementById('donate-soon').hidden = false;
+  }
+
+  if (c.iban) {
+    document.getElementById('bank').hidden = false;
+    document.getElementById('beneficiar').textContent = c.beneficiar || 'Asociația Agnus Dei Ensemble';
+    var fmt = function (s) { return s.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim(); };
+    document.getElementById('iban').textContent = fmt(c.iban);
+    if (c.ibanEur) document.getElementById('iban-eur').textContent = fmt(c.ibanEur);
+    else document.getElementById('eur-row').remove();
+    if (c.cif) document.getElementById('cif').textContent = c.cif;
+    else document.getElementById('cif-row').remove();
+    if (c.banca) document.getElementById('banca').textContent = c.banca;
+    else document.getElementById('banca-row').remove();
+
+    document.querySelectorAll('.copy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var raw = (c[b.dataset.key] || '').replace(/\s+/g, '');
+        var done = function () {
+          b.textContent = 'Copiat ✓';
+          setTimeout(function () { b.textContent = 'Copiază'; }, 2200);
+        };
+        var fallback = function () {
+          var t = document.createElement('textarea');
+          t.value = raw; t.setAttribute('readonly', '');
+          t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          t.remove(); done();
+        };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(raw).then(done, fallback);
+        else fallback();
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
