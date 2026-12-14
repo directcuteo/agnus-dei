@@ -51,6 +51,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.1c2.1-.2 3.9.9 6 3.1 2.1-2.2 3.9-3.3 6-3.1 3.7.4 5.6 4.3 4 7.6C19.5 16.4 12 21 12 21z"/></svg>
       <span id="donate-label">Donează</span>
     </a>
+    <p id="amount-error" class="hint error" role="alert" hidden></p>
     <p id="amount-hint" class="hint" hidden>Suma o vei introduce pe pagina de plată.</p>
 
     <div class="pay-row" aria-label="Apple Pay și Google Pay">
@@ -120,6 +121,9 @@
   var btn = document.getElementById('donate-btn');
   var label = document.getElementById('donate-label');
   var hint = document.getElementById('amount-hint');
+  var err = document.getElementById('amount-error');
+  var MIN = c.minim || 5, MAX = c.maxim || 40000;
+  var fmtNr = function (n) { return n.toLocaleString('ro-RO'); };
 
   function amount() { return parseInt(input.value.replace(/\D/g, ''), 10) || 0; }
   function urlFor(a) { return links[String(a)] || links.oricat || ''; }
@@ -128,8 +132,16 @@
     var a = amount();
     label.textContent = a ? 'Donează ' + a + ' lei' : 'Donează';
     if (!anyLink) return;
+    var msg = '';
+    if (a && a < MIN) msg = 'Suma minimă este ' + fmtNr(MIN) + ' lei.';
+    else if (a > MAX) msg = 'Suma maximă este ' + fmtNr(MAX) + ' lei.';
+    err.textContent = msg;
+    err.hidden = !msg;
+    input.closest('.amount-input').classList.toggle('invalid', !!msg);
+    btn.classList.toggle('disabled', !!msg);
+    btn.setAttribute('aria-disabled', msg ? 'true' : 'false');
     btn.href = urlFor(a) || '#';
-    hint.hidden = !(links.oricat && !links[String(a)]);
+    hint.hidden = !!msg || !(links.oricat && !links[String(a)]);
   }
 
   input.addEventListener('input', function () {

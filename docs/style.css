@@ -291,6 +291,8 @@ strong { color: var(--gold-soft); font-weight: 600; }
   font-size: 15px;
 }
 .hint { text-align: center; color: var(--muted); font-size: 12.5px; margin: -4px 0 14px !important; }
+.hint.error { color: #ff9b8a; font-weight: 600; }
+.amount-input.invalid { border-color: rgba(255,155,138,.7) !important; }
 
 /* ---------- Buttons ---------- */
 .btn {
