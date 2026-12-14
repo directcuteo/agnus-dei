@@ -14,10 +14,6 @@ window.DONATIE = {
     "oricat": "https://donate.stripe.com/eVq7sM3m1gE33JL20Vak000"
   },
 
-  // Limitele sumei, la fel ca în linkurile Stripe (minim / maxim, în lei)
-  minim: 2,
-  maxim: 40000,
-
   // Date pentru transfer bancar. Dacă IBAN-ul e gol, secțiunea nu apare.
   beneficiar: "Asociația Agnus Dei Ensemble",
   iban: "RO47BTRLRONCRT0DG6670701",     // cont în lei

@@ -39,20 +39,13 @@
     <h2>Susține-ne cu o donație</h2>
     <p>Concertul are <strong>intrarea liberă</strong>. Dacă muzica v-a bucurat sufletul, ne puteți susține cu o donație, cât de mică, ca să ducem colindele mai departe.</p>
 
-    <div class="amount">
-      <label class="label" for="suma">Suma donației</label>
-      <div class="amount-input">
-        <input id="suma" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Oricât dorești" maxlength="6">
-        <span class="currency">lei</span>
-      </div>
-    </div>
+   </div>
 
     <a id="donate-btn" class="btn" href="#" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.1c2.1-.2 3.9.9 6 3.1 2.1-2.2 3.9-3.3 6-3.1 3.7.4 5.6 4.3 4 7.6C19.5 16.4 12 21 12 21z"/></svg>
       <span id="donate-label">Donează</span>
     </a>
-    <p id="amount-error" class="hint error" role="alert" hidden></p>
-    <p id="amount-hint" class="hint" hidden>Suma o vei introduce pe pagina de plată.</p>
+    <p class="hint">Alegi suma pe pagina de plată.</p>
 
     <ul class="methods" aria-label="Metode de plată acceptate">
       <li><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-card"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Card</li>
@@ -111,61 +104,18 @@
 (function () {
   var c = window.DONATIE || {};
   var links = c.stripe || {};
-  var anyLink = Object.keys(links).some(function (k) { return links[k]; });
 
-  /* ---- Amount + donate button ---- */
-  var input = document.getElementById('suma');
+  /* ---- Donate button: opens the Stripe page, where the donor enters the amount ---- */
   var btn = document.getElementById('donate-btn');
-  var label = document.getElementById('donate-label');
-  var hint = document.getElementById('amount-hint');
-  var err = document.getElementById('amount-error');
-  var MIN = c.minim || 2, MAX = c.maxim || 40000;
-  var fmtNr = function (n) { return n.toLocaleString('ro-RO'); };
-
-  function amount() { return parseInt(input.value.replace(/\D/g, ''), 10) || 0; }
-  function urlFor(a) { return links[String(a)] || links.oricat || ''; }
-
-  function showError(msg) {
-    err.textContent = msg;
-    err.hidden = !msg;
-    input.closest('.amount-input').classList.toggle('invalid', !!msg);
-    hint.hidden = !!msg || !(links.oricat && !links[String(amount())]);
-  }
-
-  function update() {
-    var a = amount();
-    label.textContent = a ? 'Donează ' + a + ' lei' : 'Donează';
-    if (!anyLink) return;
-    btn.href = urlFor(a) || '#';
-    showError('');
-  }
-
-  input.addEventListener('input', function () {
-    var clean = input.value.replace(/\D/g, '').replace(/^0+/, '');
-    if (clean !== input.value) input.value = clean;
-    update();
-  });
-
-  /* Validate only when "Donează" is pressed */
-  btn.addEventListener('click', function (e) {
-    if (!anyLink) return;
-    var a = amount(), msg = '';
-    if (a && a < MIN) msg = 'Suma minimă este ' + fmtNr(MIN) + ' lei.';
-    else if (a > MAX) msg = 'Suma maximă este ' + fmtNr(MAX) + ' lei.';
-    if (msg) {
-      e.preventDefault();
-      showError(msg);
-      input.focus();
-    }
-  });
-
-  if (!anyLink) {
+  var url = links.oricat || links['50'] || links['20'] || links['10'] || links['100'] || '';
+  if (url) {
+    btn.href = url;
+  } else {
     btn.classList.add('disabled');
     btn.removeAttribute('href');
     btn.setAttribute('aria-disabled', 'true');
     document.getElementById('donate-soon').hidden = false;
   }
-  update();
 
   /* ---- Bank transfer ---- */
   if (c.iban) {
