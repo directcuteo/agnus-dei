@@ -15,7 +15,7 @@ window.DONATIE = {
   },
 
   // Limitele sumei, la fel ca în linkurile Stripe (minim / maxim, în lei)
-  minim: 5,
+  minim: 2,
   maxim: 40000,
 
   // Date pentru transfer bancar. Dacă IBAN-ul e gol, secțiunea nu apare.
