@@ -15,7 +15,7 @@
    - Faceți **5 Payment Links** (Stripe nu poate primi suma din pagină):
      - 4 cu preț fix, în RON: 10, 20, 50, 100 lei (produs „Donație 10 lei” etc.)
      - 1 cu „Customers choose what to pay” (minim ex. 5 lei), pentru orice altă sumă
-   - La fiecare: After payment → „Don't show confirmation page” → redirect la `https://directcuteo.github.io/agnus-dei/multumim.html`
+   - La fiecare: After payment → „Don't show confirmation page” → redirect la `https://agnusdeiensemble.ro/multumim.html`
    - Apple Pay și Google Pay sunt active implicit (Settings → Payment methods). Nu trebuie configurat nimic în plus.
 2. **Completați `docs/config.js`**: cele 5 linkuri în `stripe` (și `cif`, dacă vreți să apară). IBAN-urile și BIC-ul BT sunt deja completate.
 3. **Publicați** folderul `docs/`: e publicat automat pe GitHub Pages la fiecare push.
