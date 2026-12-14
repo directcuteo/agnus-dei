@@ -290,31 +290,6 @@ strong { color: var(--gold-soft); font-weight: 600; }
   font-weight: 600;
   font-size: 15px;
 }
-.presets {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
-.preset {
-  padding: 12px 4px;
-  border-radius: 12px;
-  border: 1px solid var(--glass-line);
-  background: rgba(255,255,255,.03);
-  color: var(--cream);
-  font-family: var(--font);
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background .2s, border-color .2s, color .2s, transform .2s var(--ease);
-}
-.preset:hover { border-color: rgba(224,189,114,.55); transform: translateY(-1px); }
-.preset.active {
-  background: linear-gradient(135deg, #f3d692, var(--gold) 55%, var(--gold-deep));
-  border-color: transparent;
-  color: #1a1306;
-  box-shadow: 0 6px 18px rgba(224,189,114,.28);
-}
 .hint { text-align: center; color: var(--muted); font-size: 12.5px; margin: -4px 0 14px !important; }
 
 /* ---------- Buttons ---------- */
