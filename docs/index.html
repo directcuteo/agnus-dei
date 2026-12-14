@@ -125,26 +125,38 @@
   function amount() { return parseInt(input.value.replace(/\D/g, ''), 10) || 0; }
   function urlFor(a) { return links[String(a)] || links.oricat || ''; }
 
+  function showError(msg) {
+    err.textContent = msg;
+    err.hidden = !msg;
+    input.closest('.amount-input').classList.toggle('invalid', !!msg);
+    hint.hidden = !!msg || !(links.oricat && !links[String(amount())]);
+  }
+
   function update() {
     var a = amount();
     label.textContent = a ? 'Donează ' + a + ' lei' : 'Donează';
     if (!anyLink) return;
-    var msg = '';
-    if (a && a < MIN) msg = 'Suma minimă este ' + fmtNr(MIN) + ' lei.';
-    else if (a > MAX) msg = 'Suma maximă este ' + fmtNr(MAX) + ' lei.';
-    err.textContent = msg;
-    err.hidden = !msg;
-    input.closest('.amount-input').classList.toggle('invalid', !!msg);
-    btn.classList.toggle('disabled', !!msg);
-    btn.setAttribute('aria-disabled', msg ? 'true' : 'false');
     btn.href = urlFor(a) || '#';
-    hint.hidden = !!msg || !(links.oricat && !links[String(a)]);
+    showError('');
   }
 
   input.addEventListener('input', function () {
     var clean = input.value.replace(/\D/g, '').replace(/^0+/, '');
     if (clean !== input.value) input.value = clean;
     update();
+  });
+
+  /* Validate only when "Donează" is pressed */
+  btn.addEventListener('click', function (e) {
+    if (!anyLink) return;
+    var a = amount(), msg = '';
+    if (a && a < MIN) msg = 'Suma minimă este ' + fmtNr(MIN) + ' lei.';
+    else if (a > MAX) msg = 'Suma maximă este ' + fmtNr(MAX) + ' lei.';
+    if (msg) {
+      e.preventDefault();
+      showError(msg);
+      input.focus();
+    }
   });
 
   if (!anyLink) {
